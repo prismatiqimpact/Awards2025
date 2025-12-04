@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Prismatiq Impact Awards 2025</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .about-hero {
+            padding: 150px 20px 100px;
+            text-align: center;
+            background: radial-gradient(ellipse at top, rgba(179, 102, 255, 0.15), transparent 70%);
+        }
+        
+        .about-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+        
+        .about-hero .tagline {
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        
+        .mission-section {
+            padding: 80px 20px;
+            background: var(--lighter-bg);
+        }
+        
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .mission-visual {
+            position: relative;
+            padding: 40px;
+        }
+        
+        .prism-metaphor {
+            text-align: center;
+            padding: 60px 40px;
+            background: rgba(30, 31, 38, 0.8);
+            border-radius: 16px;
+            border: 2px solid var(--gold);
+        }
+        
+        .prism-rays-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .ray-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        
+        .ray-item:nth-child(1) { border-color: var(--cyan); }
+        .ray-item:nth-child(2) { border-color: var(--blue); }
+        .ray-item:nth-child(3) { border-color: var(--purple); }
+        .ray-item:nth-child(4) { border-color: var(--pink); }
+        .ray-item:nth-child(5) { border-color: var(--yellow); }
+        
+        .category-detail {
+            background: rgba(53, 55, 64, 0.5);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            border-left: 6px solid;
+        }
+        
+        .category-detail.tech { border-color: var(--blue); }
+        .category-detail.society { border-color: var(--cyan); }
+        .category-detail.enterprise { border-color: var(--purple); }
+        .category-detail.creativity { border-color: var(--pink); }
+        .category-detail.visionaries { border-color: var(--yellow); }
+        .category-detail.inclusion { border-color: var(--gold); }
+        
+        .category-detail h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .category-detail .meta {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .meta-item h4 {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .meta-item p {
+            color: var(--light-gray);
+        }
+        
+        .criteria-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .criteria-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--light-gray);
+        }
+        
+        .criteria-list li:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--cyan);
+            font-weight: bold;
+        }
+        
+        .examples-tag {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--cyan);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .category-detail .meta {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="prism-icon">◆</span>
+                <span>PRISMATIQ</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">HOME</a>
+                <a href="about.html" class="nav-link active">ABOUT</a>
+                <a href="timeline.html" class="nav-link">TIMELINE</a>
+                <a href="recognition.html" class="nav-link">RECOGNITION</a>
+                <a href="connect.html" class="nav-link">CONNECT</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>RECOGNIZING IDEAS THAT TURN<br>CLARITY INTO IMPACT</h1>
+            <p class="tagline">Prismatiq celebrates how innovation refracts into many shades of change.</p>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="mission-grid">
+            <div class="mission-content">
+                <h2 class="section-title" style="text-align: left;">Our Mission</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 30px;">
+                    We believe that genuine innovation deserves genuine recognition. The Prismatiq Impact Awards is a fully digital, transparent journey designed to celebrate changemakers across six categories—from technology pioneers to emerging visionaries.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--mid-gray);">
+                    This isn't just an awards ceremony. It's a movement to honor those who transform clarity into action, ideas into solutions, and vision into impact.
+                </p>
+            </div>
+            <div class="mission-visual">
+                <div class="prism-metaphor">
+                    <h3 style="margin-bottom: 20px;">The Prism Metaphor</h3>
+                    <p style="color: var(--mid-gray); margin-bottom: 30px;">
+                        Just like a prism transforms light into a spectrum of colors, innovation creates waves of change across multiple dimensions.
+                    </p>
+                    <div class="prism-rays-diagram">
+                        <div class="ray-item">
+                            <strong style="color: var(--cyan);">Innovation</strong>
+                            <span>→ Fresh approaches to old problems</span>
+                        </div>
+                        <div class="ray-item">
+                            <strong style="color: var(--blue);">Community</strong>
+                            <span>→ Collective benefit and growth</span>
+                        </div>
+                        <div class="ray-item">
+                            <strong style="color: var(--purple);">Solutions</strong>
+                            <span>→ Practical, scalable answers</span>
+                        </div>
+                        <div class="ray-item">
+                            <strong style="color: var(--pink);">Growth</strong>
+                            <span>→ Expanding reach and potential</span>
+                        </div>
+                        <div class="ray-item">
+                            <strong style="color: var(--yellow);">Future</strong>
+                            <span>→ Long-term positive change</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section style="padding: 100px 20px; background: var(--dark-bg);">
+        <div class="container">
+            <h2 class="section-title">The Spectrum of Impact</h2>
+            <p class="section-subtitle">Six categories representing every shade of innovation</p>
+
+            <!-- Technology -->
+            <div class="category-detail tech">
+                <h3><span>⚙️</span> Technology</h3>
+                <div class="meta">
+                    <div class="meta-item">
+                        <h4>Who It's For</h4>
+                        <p>Developers, engineers, product builders</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Focus</h4>
+                        <p>Tech used to solve real problems</p>
+                    </div>
+                </div>
+                <h4 style="color: var(--gold); margin-bottom: 15px;">What We're Looking For:</h4>
+                <ul class="criteria-list">
+                    <li>Innovative technical solutions</li>
+                    <li>Practical applications that improve lives</li>
+                    <li>Scalable technology with measurable impact</li>
+                    <li>Products, platforms, or systems that work</li>
+                </ul>
+                <div style="margin-top: 30px;">
+                    <h4 style="color: var(--gold); margin-bottom: 15px;">Examples:</h4>
+                    <span class="examples-tag">AI for accessibility</span>
+                    <span class="examples-tag">Healthcare apps</span>
+                    <span class="examples-tag">Educational platforms</span>
+                    <span class="examples-tag">Developer tools</span>
+                    <span class="examples-tag">Sustainability tech</span>
+                    <span class="examples-tag">Fintech solutions</span>
+                </div>
+            </div>
+
+            <!-- Society -->
+            <div class="category-detail society">
+                <h3><span>🌍</span> Society</h3>
+                <div class="meta">
+                    <div class="meta-item">
+                        <h4>Who It's For</h4>
+                        <p>NGOs, educators, social entrepreneurs</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Focus</h4>
+                        <p>Community, environment, people-focused impact</p>
+                    </div>
+                </div>
+                <h4 style="color: var(--gold); margin-bottom: 15px;">What We're Looking For:</h4>
+                <ul class="criteria-list">
+                    <li>Grassroots initiatives that create real change</li>
+                    <li>Environmental conservation projects</li>
+                    <li>Educational programs that transform communities</li>
+                    <li>Social movements with documented outcomes</li>
+                </ul>
+                <div style="margin-top: 30px;">
+                    <h4 style="color: var(--gold); margin-bottom: 15px;">Examples:</h4>
+                    <span class="examples-tag">Community health programs</span>
+                    <span class="examples-tag">Environmental restoration</span>
+                    <span class="examples-tag">Literacy initiatives</span>
+                    <span class="examples-tag">Social justice campaigns</span>
+                    <span class="examples-tag">Humanitarian projects</span>
+                </div>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="category-detail enterprise">
+                <h3><span>💼</span> Enterprise</h3>
+                <div class="meta">
+                    <div class="meta-item">
+                        <h4>Who It's For</h4>
+                        <p>Founders, CXOs, managers</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Focus</h4>
+                        <p>Transforming businesses or customer experiences</p>
+                    </div>
+                </div>
+                <h4 style="color: var(--gold); margin-bottom: 15px;">What We're Looking For:</h4>
+                <ul class="criteria-list">
+                    <li>Business model innovations</li>
+                    <li>Operational transformations that improve efficiency</li>
+                    <li>Customer experience redesigns</li>
+                    <li>Organizational change with proven ROI</li>
+                </ul>
+                <div style="margin-top: 30px;">
+                    <h4 style="color: var(--gold); margin-bottom: 15px;">Examples:</h4>
+                    <span class="examples-tag">Digital transformation</span>
+                    <span class="examples-tag">Customer service innovation</span>
+                    <span class="examples-tag">Supply chain optimization</span>
+                    <span class="examples-tag">Workplace culture transformation</span>
+                </div>
+            </div>
+
+            <!-- Creativity -->
+            <div class="category-detail creativity">
+                <h3><span>🎨</span> Creativity</h3>
+                <div class="meta">
+                    <div class="meta-item">
+                        <h4>Who It's For</h4>
+                        <p>Designers, content creators, storytellers</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Focus</h4>
+                        <p>Creative work that changes how people engage</p>
+                    </div>
+                </div>
+                <h4 style="color: var(--gold); margin-bottom: 15px;">What We're Looking For:</h4>
+                <ul class="criteria-list">
+                    <li>Design that solves problems beautifully</li>
+                    <li>Content that shifts perspectives</li>
+                    <li>Campaigns that inspire action</li>
+                    <li>Creative experiments that break boundaries</li>
+                </ul>
+                <div style="margin-top: 30px;">
+                    <h4 style="color: var(--gold); margin-bottom: 15px;">Examples:</h4>
+                    <span class="examples-tag">Brand redesigns</span>
+                    <span class="examples-tag">Viral campaigns</span>
+                    <span class="examples-tag">Multimedia storytelling</span>
+                    <span class="examples-tag">UX innovations</span>
+                    <span class="examples-tag">Documentary projects</span>
+                </div>
+            </div>
+
+            <!-- Visionaries -->
+            <div class="category-detail visionaries">
+                <h3><span>🌱</span> Emerging Visionaries</h3>
+                <div class="meta">
+                    <div class="meta-item">
+                        <h4>Who It's For</h4>
+                        <p>Students, early professionals</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Focus</h4>
+                        <p>Pre-launch ideas with high potential</p>
+                    </div>
+                </div>
+                <h4 style="color: var(--gold); margin-bottom: 15px;">What We're Looking For:</h4>
+                <ul class="criteria-list">
+                    <li>Compelling early-stage concepts</li>
+                    <li>Clear problem-solution fit</li>
+                    <li>Thoughtful execution plans</li>
+                    <li>Passion and potential over polish</li>
+                </ul>
+                <div style="margin-top: 30px;">
+                    <h4 style="color: var(--gold); margin-bottom: 15px;">Examples:</h4>
+                    <span class="examples-tag">Startup concepts</span>
+                    <span class="examples-tag">Research projects</span>
+                    <span class="examples-tag">Prototype apps</span>
+                    <span class="examples-tag">Social enterprise ideas</span>
+                    <span class="examples-tag">Innovation proposals</span>
+                </div>
+            </div>
+
+            <!-- Inclusion -->
+            <div class="category-detail inclusion">
+                <h3><span>🤝</span> Inclusion</h3>
+                <div class="meta">
+                    <div class="meta-item">
+                        <h4>Who It's For</h4>
+                        <p>HR leads, DEI practitioners, NGOs</p>
+                    </div>
+                    <div class="meta-item">
+                        <h4>Focus</h4>
+                        <p>Equity, accessibility, representation</p>
+                    </div>
+                </div>
+                <h4 style="color: var(--gold); margin-bottom: 15px;">What We're Looking For:</h4>
+                <ul class="criteria-list">
+                    <li>Initiatives that expand access and opportunity</li>
+                    <li>Programs that amplify underrepresented voices</li>
+                    <li>Systems that remove barriers</li>
+                    <li>Measurable progress toward equity</li>
+                </ul>
+                <div style="margin-top: 30px;">
+                    <h4 style="color: var(--gold); margin-bottom: 15px;">Examples:</h4>
+                    <span class="examples-tag">Workplace DEI programs</span>
+                    <span class="examples-tag">Accessibility features</span>
+                    <span class="examples-tag">Inclusive hiring initiatives</span>
+                    <span class="examples-tag">Community empowerment</span>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div style="text-align: center; margin-top: 80px;">
+                <h3 style="font-size: 2rem; margin-bottom: 30px;">Ready to Share Your Impact?</h3>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary btn-large">Self-Nominate Now</a>
+                    <a href="#" class="btn btn-outline btn-large">Nominate Someone Else</a>
+                </div>
+                <p style="margin-top: 20px; color: var(--mid-gray);">
+                    Applications take 10-12 minutes | No fees | Fully digital
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="prism-icon">◆</span>
+                        <span>PRISMATIQ IMPACT AWARDS</span>
+                    </div>
+                    <p class="footer-tagline">Recognizing ideas that turn clarity into impact.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navigate</h4>
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="timeline.html">Timeline</a>
+                        <a href="recognition.html">Recognition</a>
+                        <a href="connect.html">Connect</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="mailto:impact@prismatiq.com">Email Us</a>
+                        <a href="#" target="_blank">Instagram</a>
+                        <a href="#" target="_blank">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Prismatiq Impact Awards. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

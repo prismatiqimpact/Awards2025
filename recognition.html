@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recognition | Prismatiq Impact Awards 2025</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .recognition-hero {
+            padding: 150px 20px 80px;
+            text-align: center;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.15), transparent 70%);
+        }
+        
+        .recognition-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+        
+        .criteria-card {
+            background: rgba(53, 55, 64, 0.5);
+            padding: 40px;
+            border-radius: 12px;
+            border-top: 4px solid;
+        }
+        
+        .criteria-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .percentage {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--gold);
+            color: var(--dark-bg);
+            border-radius: 20px;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+        
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .reward-card {
+            background: linear-gradient(135deg, rgba(179, 102, 255, 0.1), rgba(0, 212, 255, 0.1));
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .reward-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .voices-award {
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            padding: 60px 40px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            margin: 80px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .criteria-grid,
+            .rewards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="prism-icon">◆</span>
+                <span>PRISMATIQ</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">HOME</a>
+                <a href="about.html" class="nav-link">ABOUT</a>
+                <a href="timeline.html" class="nav-link">TIMELINE</a>
+                <a href="recognition.html" class="nav-link active">RECOGNITION</a>
+                <a href="connect.html" class="nav-link">CONNECT</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="recognition-hero">
+        <div class="container">
+            <h1>TRANSPARENT. FAIR. IMPACTFUL.</h1>
+            <p style="font-size: 1.5rem; color: var(--cyan);">How We Recognize Excellence</p>
+        </div>
+    </section>
+
+    <section style="padding: 100px 20px; background: var(--lighter-bg);">
+        <div class="container" style="max-width: 900px;">
+            <h2 class="section-title">Our Judging Philosophy</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8; text-align: center; color: var(--light-gray); margin-bottom: 40px;">
+                At Prismatiq, we believe recognition should be earned through genuine impact—not hype or polish.
+                Our two-stage evaluation process ensures that every entry gets a fair review, finalists demonstrate real substance, and winners represent true innovation and change.
+            </p>
+        </div>
+    </section>
+
+    <section style="padding: 100px 20px; background: var(--dark-bg);">
+        <div class="container">
+            <h2 class="section-title">Round 1 Criteria</h2>
+            <p class="section-subtitle">The Pitch Evaluation</p>
+            <div class="criteria-grid">
+                <div class="criteria-card" style="border-color: var(--purple);">
+                    <h3>Originality <span class="percentage">25%</span></h3>
+                    <p>Is this approach fresh and innovative? Does it challenge conventional thinking?</p>
+                </div>
+                <div class="criteria-card" style="border-color: var(--cyan);">
+                    <h3>Relevance <span class="percentage">25%</span></h3>
+                    <p>Does it fit the category? Is the impact clear and meaningful?</p>
+                </div>
+                <div class="criteria-card" style="border-color: var(--pink);">
+                    <h3>Clarity <span class="percentage">25%</span></h3>
+                    <p>Can we understand the story? Is the communication effective?</p>
+                </div>
+                <div class="criteria-card" style="border-color: var(--yellow);">
+                    <h3>Potential Impact <span class="percentage">25%</span></h3>
+                    <p>Does this have the power to create change? Is the scope significant?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 100px 20px; background: var(--lighter-bg);">
+        <div class="container">
+            <h2 class="section-title">Round 2 Criteria</h2>
+            <p class="section-subtitle">Proof & Roadmap Evaluation</p>
+            <div class="criteria-grid">
+                <div class="criteria-card" style="border-color: var(--blue);">
+                    <h3>Feasibility <span class="percentage">30%</span></h3>
+                    <p>Can this be realistically executed? Is there a clear path forward?</p>
+                </div>
+                <div class="criteria-card" style="border-color: var(--purple);">
+                    <h3>Innovation <span class="percentage">25%</span></h3>
+                    <p>How novel is the solution? Does it push boundaries?</p>
+                </div>
+                <div class="criteria-card" style="border-color: var(--gold);">
+                    <h3>Scalability <span class="percentage">25%</span></h3>
+                    <p>Can this grow or be replicated? What's the potential reach?</p>
+                </div>
+                <div class="criteria-card" style="border-color: var(--cyan);">
+                    <h3>Communication <span class="percentage">20%</span></h3>
+                    <p>How well did you present your case? Is the proof compelling?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 100px 20px; background: var(--dark-bg);">
+        <div class="container">
+            <h2 class="section-title">What Winners Receive</h2>
+            <div class="rewards-grid">
+                <div class="reward-card">
+                    <div class="reward-icon">🏆</div>
+                    <h3>Digital Trophy + Badge</h3>
+                    <p>Official winner badge for all your platforms</p>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">🎤</div>
+                    <h3>Featured Interview</h3>
+                    <p>Your story told in-depth on our platform</p>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">📊</div>
+                    <h3>Impact Radar 2025</h3>
+                    <p>Spotlight in our annual impact report</p>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">🌟</div>
+                    <h3>Permanent Showcase</h3>
+                    <p>Interactive profile with your "Ask"</p>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">🤝</div>
+                    <h3>Fellows Circle 2026</h3>
+                    <p>Exclusive year-long fellows program</p>
+                </div>
+                <div class="reward-card">
+                    <div class="reward-icon">📢</div>
+                    <h3>Media Amplification</h3>
+                    <p>Social features and press support</p>
+                </div>
+            </div>
+
+            <div class="voices-award">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">🗳️ Prismatiq Voices Award</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 10px;">The People's Choice Recognition</p>
+                <p style="opacity: 0.9;">
+                    The finalist with the most public votes wins this special cross-category award, 
+                    proving that impact resonates beyond expert panels.
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <h3 style="font-size: 2rem; margin-bottom: 30px;">Ready to Earn Your Recognition?</h3>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary btn-large">Start Your Application</a>
+                    <a href="timeline.html" class="btn btn-secondary btn-large">View Full Timeline</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="prism-icon">◆</span>
+                        <span>PRISMATIQ IMPACT AWARDS</span>
+                    </div>
+                    <p class="footer-tagline">Recognizing ideas that turn clarity into impact.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navigate</h4>
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="timeline.html">Timeline</a>
+                        <a href="recognition.html">Recognition</a>
+                        <a href="connect.html">Connect</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="mailto:impact@prismatiq.com">Email Us</a>
+                        <a href="#" target="_blank">Instagram</a>
+                        <a href="#" target="_blank">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Prismatiq Impact Awards. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

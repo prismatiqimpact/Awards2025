@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline | Prismatiq Impact Awards 2025</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .timeline-hero {
+            padding: 150px 20px 80px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(179, 102, 255, 0.1), transparent);
+        }
+        
+        .timeline-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .timeline-hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--cyan);
+        }
+        
+        .timeline-section {
+            padding: 100px 20px;
+            background: var(--dark-bg);
+        }
+        
+        .timeline-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--cyan), var(--purple), var(--pink), var(--yellow), var(--gold));
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .timeline-item.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 55%;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 55%;
+            text-align: left;
+        }
+        
+        .timeline-node {
+            position: absolute;
+            left: 50%;
+            top: 30px;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 2;
+            border: 4px solid var(--dark-bg);
+        }
+        
+        .timeline-item:nth-child(1) .timeline-node { background: var(--cyan); }
+        .timeline-item:nth-child(2) .timeline-node { background: var(--purple); }
+        .timeline-item:nth-child(3) .timeline-node { background: var(--pink); }
+        .timeline-item:nth-child(4) .timeline-node { background: var(--yellow); }
+        .timeline-item:nth-child(5) .timeline-node { background: var(--gold); }
+        
+        .timeline-content {
+            background: rgba(53, 55, 64, 0.5);
+            padding: 40px;
+            border-radius: 12px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .phase-header {
+            margin-bottom: 20px;
+        }
+        
+        .phase-number {
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        
+        .phase-title {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+        
+        .phase-duration {
+            color: var(--cyan);
+            font-size: 1rem;
+        }
+        
+        .phase-description {
+            margin: 20px 0;
+            color: var(--light-gray);
+            line-height: 1.8;
+        }
+        
+        .phase-details {
+            margin-top: 30px;
+        }
+        
+        .phase-details h4 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .phase-details ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .phase-details li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: var(--light-gray);
+        }
+        
+        .phase-details li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--cyan);
+            font-weight: bold;
+        }
+        
+        .perks-box {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid var(--cyan);
+        }
+        
+        .perks-box strong {
+            color: var(--cyan);
+        }
+        
+        .duration-card {
+            max-width: 500px;
+            margin: 80px auto;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(179, 102, 255, 0.2), rgba(0, 212, 255, 0.2));
+            border-radius: 16px;
+            text-align: center;
+            border: 3px solid var(--gold);
+        }
+        
+        .duration-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .duration-card .big-number {
+            font-size: 5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+        
+        .steps-section {
+            padding: 100px 20px;
+            background: var(--lighter-bg);
+        }
+        
+        .steps-grid-simple {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .step-simple {
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .step-simple h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .timeline-line {
+                left: 30px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 80px;
+                margin-right: 0;
+                text-align: left;
+            }
+            
+            .timeline-node {
+                left: 30px;
+            }
+            
+            .steps-grid-simple {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="prism-icon">◆</span>
+                <span>PRISMATIQ</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">HOME</a>
+                <a href="about.html" class="nav-link">ABOUT</a>
+                <a href="timeline.html" class="nav-link active">TIMELINE</a>
+                <a href="recognition.html" class="nav-link">RECOGNITION</a>
+                <a href="connect.html" class="nav-link">CONNECT</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="timeline-hero">
+        <div class="container">
+            <h1>YOUR JOURNEY TO IMPACT</h1>
+            <p class="subtitle">A Transparent, Two-Stage Process</p>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="timeline-section">
+        <div class="container">
+            <h2 class="section-title">The 5-Phase Journey</h2>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+
+                <!-- Phase 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-node">📝</div>
+                    <div class="timeline-content">
+                        <div class="phase-header">
+                            <div class="phase-number">Phase 1</div>
+                            <h3 class="phase-title">Open Nominations — "The Pitch"</h3>
+                            <div class="phase-duration">⏱️ Duration: 2.5 Weeks</div>
+                        </div>
+                        <p class="phase-description">
+                            Keep entry friction extremely low so anyone can apply with confidence. Share your story in 10-12 minutes through our simple online form.
+                        </p>
+                        <div class="phase-details">
+                            <h4>What You'll Submit:</h4>
+                            <ul>
+                                <li>Your profile (name, role, LinkedIn)</li>
+                                <li>Impact Summary (150 words) — what you did, who benefited, why it matters</li>
+                                <li>Category Fit (50 words)</li>
+                                <li>Optional: Supporting image or 60-sec video</li>
+                            </ul>
+                            <h4 style="margin-top: 20px;">For Emerging Visionaries:</h4>
+                            <ul>
+                                <li>Idea Summary (150 words) instead of Impact Summary</li>
+                                <li>Optional: Simple sketch or pitch video</li>
+                            </ul>
+                        </div>
+                        <div class="perks-box">
+                            <strong>Instant Perks:</strong><br>
+                            ✅ Official "Prismatiq Nominee" badge<br>
+                            ✅ Featured in our live Impact Gallery<br>
+                            ✅ Weekly spotlight opportunities
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-node">🔍</div>
+                    <div class="timeline-content">
+                        <div class="phase-header">
+                            <div class="phase-number">Phase 2</div>
+                            <h3 class="phase-title">Pre-Screen & Shortlisting</h3>
+                            <div class="phase-duration">⏱️ Duration: 1 Week</div>
+                        </div>
+                        <p class="phase-description">
+                            Our admin team and jury review all entries for authenticity and category fit.
+                        </p>
+                        <div class="phase-details">
+                            <h4>What Happens:</h4>
+                            <ul>
+                                <li>Every entry gets a fair review</li>
+                                <li>Top 5 finalists per category are selected</li>
+                                <li>All applicants receive email updates</li>
+                            </ul>
+                            <h4 style="margin-top: 20px;">Judging Criteria (Round 1):</h4>
+                            <ul>
+                                <li>Originality (25%)</li>
+                                <li>Relevance (25%)</li>
+                                <li>Clarity (25%)</li>
+                                <li>Potential Impact (25%)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-node">📊</div>
+                    <div class="timeline-content">
+                        <div class="phase-header">
+                            <div class="phase-number">Phase 3</div>
+                            <h3 class="phase-title">Final Submission — "Proof & Roadmap"</h3>
+                            <div class="phase-duration">⏱️ Duration: 1.5 Weeks</div>
+                        </div>
+                        <p class="phase-description">
+                            <strong>Finalists Only:</strong> Time to show us the substance behind your story.
+                        </p>
+                        <div class="phase-details">
+                            <h4>What We Need (Most Categories):</h4>
+                            <ul>
+                                <li>Proof of Work: photos, videos, documents, testimonials</li>
+                                <li>Media coverage, before-after comparisons, or website links</li>
+                                <li>No pitch deck required!</li>
+                            </ul>
+                            <h4 style="margin-top: 20px;">For Emerging Visionaries:</h4>
+                            <ul>
+                                <li>Simple 1-2 slide roadmap OR prototype</li>
+                                <li>What you're building, why it matters</li>
+                                <li>Your next 6-12 month plan</li>
+                            </ul>
+                        </div>
+                        <div class="perks-box">
+                            <strong>Finalist Recognition:</strong><br>
+                            ✨ Social media toolkit (templates & GIFs)<br>
+                            ✨ 200-word feature on our microsite<br>
+                            ✨ Mid-week leaderboard reveal
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-node">🗳️</div>
+                    <div class="timeline-content">
+                        <div class="phase-header">
+                            <div class="phase-number">Phase 4</div>
+                            <h3 class="phase-title">Final Judging + People's Choice Voting</h3>
+                            <div class="phase-duration">⏱️ Duration: 1 Week</div>
+                        </div>
+                        <p class="phase-description">
+                            Dual evaluation: expert jury assessment + public voting for the Prismatiq Voices Award.
+                        </p>
+                        <div class="phase-details">
+                            <h4>Jury Judging:</h4>
+                            <ul>
+                                <li>Feasibility (30%)</li>
+                                <li>Innovation (25%)</li>
+                                <li>Scalability (25%)</li>
+                                <li>Communication (20%)</li>
+                            </ul>
+                            <h4 style="margin-top: 20px;">Public Voting:</h4>
+                            <ul>
+                                <li>All finalists displayed with "Vote Now" button</li>
+                                <li>Authenticated voting (email/social login)</li>
+                                <li>Most votes wins Prismatiq Voices Award</li>
+                                <li>Live leaderboard updates throughout the week</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-node">🏆</div>
+                    <div class="timeline-content">
+                        <div class="phase-header">
+                            <div class="phase-number">Phase 5</div>
+                            <h3 class="phase-title">Digital Launch & Showcase</h3>
+                            <div class="phase-duration">🎉 Launch Day</div>
+                        </div>
+                        <p class="phase-description">
+                            Celebrate winners through a 25-minute virtual premiere and permanent Impact Showcase.
+                        </p>
+                        <div class="phase-details">
+                            <h4>Virtual Premiere Includes:</h4>
+                            <ul>
+                                <li>Category-wise winner announcements</li>
+                                <li>Short acceptance clips</li>
+                                <li>Launch of permanent showcase site</li>
+                            </ul>
+                            <h4 style="margin-top: 20px;">Permanent Showcase Features:</h4>
+                            <ul>
+                                <li>Winner profiles with their "Ask" (how you can help them)</li>
+                                <li>Full finalist gallery</li>
+                                <li>Honorable mentions spotlight</li>
+                                <li>"Connect With Them" directory</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Duration Card -->
+            <div class="duration-card">
+                <h3>Total Duration</h3>
+                <div class="big-number">~6</div>
+                <p style="font-size: 1.2rem; color: var(--light-gray);">
+                    Weeks from nomination to celebration
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Get Started -->
+    <section class="steps-section">
+        <div class="container">
+            <h2 class="section-title">How to Get Started</h2>
+            <div class="steps-grid-simple">
+                <div class="step-simple">
+                    <div class="step-number">1</div>
+                    <h3>Choose Your Category</h3>
+                    <p>Pick the category that best represents your work or idea</p>
+                </div>
+                <div class="step-simple">
+                    <div class="step-number">2</div>
+                    <h3>Tell Your Story</h3>
+                    <p>Spend 10-12 minutes sharing your impact or vision</p>
+                </div>
+                <div class="step-simple">
+                    <div class="step-number">3</div>
+                    <h3>Join the Movement</h3>
+                    <p>Get your nominee badge and become part of the Prismatiq community</p>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div style="text-align: center; margin-top: 80px;">
+                <h3 style="font-size: 2rem; margin-bottom: 30px;">Ready to Begin Your Journey?</h3>
+                <div class="btn-group">
+                    <a href="#" class="btn btn-primary btn-large">Self-Nominate Now</a>
+                    <a href="#" class="btn btn-outline btn-large">Nominate Someone Else</a>
+                </div>
+                <p style="margin-top: 20px; color: var(--mid-gray);">
+                    No fees | Fully digital | Recognition guaranteed
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span class="prism-icon">◆</span>
+                        <span>PRISMATIQ IMPACT AWARDS</span>
+                    </div>
+                    <p class="footer-tagline">Recognizing ideas that turn clarity into impact.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navigate</h4>
+                        <a href="index.html">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="timeline.html">Timeline</a>
+                        <a href="recognition.html">Recognition</a>
+                        <a href="connect.html">Connect</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <a href="mailto:impact@prismatiq.com">Email Us</a>
+                        <a href="#" target="_blank">Instagram</a>
+                        <a href="#" target="_blank">LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Prismatiq Impact Awards. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
