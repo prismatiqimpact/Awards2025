@@ -96,12 +96,28 @@ h1, h2, h3, h4, h5, h6 {
     letter-spacing: 0.05em;
 }
 
+.logo-image {
+    height: 35px;
+    width: auto;
+    object-fit: contain;
+}
+
 .prism-icon {
     font-size: 1.5rem;
     background: linear-gradient(135deg, var(--purple), var(--pink), var(--cyan));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+}
+
+/* Logo Image Styling */
+.logo-image {
+    height: 35px;
+    width: auto;
+    margin-right: 10px;
+    display: inline-block;
+    vertical-align: middle;
+    object-fit: contain;
 }
 
 .nav-links {
@@ -205,9 +221,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .prism-logo {
     position: relative;
-    width: 200px;
-    height: 200px;
-    margin: 0 auto 40px;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 30px;
 }
 
 .prism-shape {
@@ -227,23 +243,23 @@ h1, h2, h3, h4, h5, h6 {
     position: absolute;
     width: 0;
     height: 0;
-    border-left: 100px solid transparent;
-    border-right: 100px solid transparent;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
 }
 
 .prism-front {
-    border-bottom: 173px solid var(--purple);
+    border-bottom: 52px solid var(--purple);
     opacity: 0.8;
 }
 
 .prism-left {
-    border-bottom: 173px solid var(--pink);
+    border-bottom: 52px solid var(--pink);
     transform: rotateY(-60deg);
     opacity: 0.6;
 }
 
 .prism-right {
-    border-bottom: 173px solid var(--cyan);
+    border-bottom: 52px solid var(--cyan);
     transform: rotateY(60deg);
     opacity: 0.6;
 }
@@ -253,10 +269,10 @@ h1, h2, h3, h4, h5, h6 {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 300px;
-    height: 300px;
+    width: 120px;
+    height: 120px;
     background: radial-gradient(circle, rgba(179, 102, 255, 0.3) 0%, transparent 70%);
-    filter: blur(40px);
+    filter: blur(20px);
     animation: pulse 3s ease-in-out infinite;
 }
 
@@ -464,6 +480,56 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 2rem;
 }
 
+/* Custom Professional SVG Icons */
+.icon-svg {
+    width: 40px;
+    height: 40px;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.icon-check {
+    stroke: var(--cyan);
+}
+
+.icon-gallery {
+    stroke: var(--pink);
+}
+
+.icon-trophy {
+    stroke: var(--gold);
+    fill: var(--gold);
+    fill-opacity: 0.2;
+}
+
+.icon-cog {
+    stroke: var(--blue);
+}
+
+.icon-globe {
+    stroke: var(--cyan);
+}
+
+.icon-briefcase {
+    stroke: var(--purple);
+}
+
+.icon-palette {
+    stroke: var(--pink);
+}
+
+.icon-lightbulb {
+    stroke: var(--yellow);
+    fill: var(--yellow);
+    fill-opacity: 0.2;
+}
+
+.icon-users {
+    stroke: var(--gold);
+}
+
 .step-card h3 {
     font-size: 1.5rem;
     margin-bottom: 15px;
@@ -537,6 +603,14 @@ h1, h2, h3, h4, h5, h6 {
 .category-icon {
     font-size: 3rem;
     margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.category-icon svg {
+    width: 48px;
+    height: 48px;
 }
 
 .category-card h3 {
